@@ -70,7 +70,7 @@ const state = {
   creatorEmail: 'natalia.ferreira@aqui.globo',
   paymentMethod: 'card',   // null | 'card' | 'pix' | 'boleto'
   cardMode: 'saved',       // 'saved' | 'new'
-  selectedInstallments: 6,
+  selectedInstallments: 3,
   couponDrawerOpen: false,
   billingDrawerOpen: false,
   billingCompany: 'Natalia Ferreira',
@@ -6646,7 +6646,7 @@ function renderPaymentTab(m) {
               </span>
               <div class="min-w-0">
                 <div class="font-display font-bold text-sm sm:text-base text-ds-textMain">Cartão de crédito</div>
-                <div class="text-xs text-ds-textSecondary">Até 6x sem juros</div>
+                <div class="text-xs text-ds-textSecondary">Até 3x sem juros</div>
               </div>
             </div>
             <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${
@@ -6656,7 +6656,7 @@ function renderPaymentTab(m) {
                 ? 'bg-primary-light text-primary'
                 : 'bg-ds-bg text-ds-textSecondary'
             }">
-              ${methodsBlocked ? '<i class="uil uil-lock text-xs"></i><span>Bloqueado</span>' : state.paymentMethod === 'card' ? 'Selecionado' : 'Até 6x s/ juros'}
+              ${methodsBlocked ? '<i class="uil uil-lock text-xs"></i><span>Bloqueado</span>' : state.paymentMethod === 'card' ? 'Selecionado' : 'Até 3x s/ juros'}
             </span>
           </button>
 
@@ -6705,7 +6705,7 @@ function renderPaymentTab(m) {
                     <div class="col-span-8">
                       <label class="block text-ds-textMain font-bold mb-1">Parcelar em <span class="text-aqui-red">*</span></label>
                       <select onchange="setInstallments(this.value)" class="w-full px-2.5 py-2 rounded-lg border border-ds-borderStrong bg-white focus:border-primary focus:outline-none font-bold text-ds-textMain text-xs">
-                        ${[1, 2, 3, 4, 5, 6].map((n) => `
+                        ${[1, 2, 3].map((n) => `
                           <option value="${n}" ${Number(state.selectedInstallments) === n ? 'selected' : ''}>
                             ${n}x de ${fmtBRL(f.onlinePayableNow / n)} s/ juros
                           </option>
@@ -6756,7 +6756,7 @@ function renderPaymentTab(m) {
                       <div class="col-span-5">
                         <label class="block text-ds-textMain font-bold mb-1 truncate">Parcelar em <span class="text-aqui-red">*</span></label>
                         <select onchange="setInstallments(this.value)" class="w-full px-2 py-2 rounded-lg border border-ds-borderStrong bg-white focus:border-primary focus:outline-none font-bold text-ds-textMain text-xs">
-                          ${[1, 2, 3, 4, 5, 6].map((n) => `
+                          ${[1, 2, 3].map((n) => `
                             <option value="${n}" ${Number(state.selectedInstallments) === n ? 'selected' : ''}>
                               ${n}x de ${fmtBRL(f.onlinePayableNow / n)}
                             </option>
@@ -7127,8 +7127,8 @@ function renderPaymentTab(m) {
             ${state.paymentMethod === 'card'
               ? `Em <strong class="text-ds-textMain font-semibold">${state.selectedInstallments}x de ${fmtBRL(f.onlinePayableNow / state.selectedInstallments)}</strong> sem juros no cartão`
               : state.paymentMethod === 'pix' || state.paymentMethod === 'boleto'
-              ? `À vista no ${state.paymentMethod === 'pix' ? 'Pix' : 'Boleto'} <span class="text-ds-textMuted">· ou em até 6x de ${fmtBRL(f.onlinePayableNow / 6)} no cartão</span>`
-              : `Em até <strong class="text-ds-textMain font-semibold">6x de ${fmtBRL(f.onlinePayableNow / 6)}</strong> sem juros no cartão, Pix ou Boleto`
+              ? `À vista no ${state.paymentMethod === 'pix' ? 'Pix' : 'Boleto'} <span class="text-ds-textMuted">· ou em até 3x de ${fmtBRL(f.onlinePayableNow / 3)} no cartão</span>`
+              : `Em até <strong class="text-ds-textMain font-semibold">3x de ${fmtBRL(f.onlinePayableNow / 3)}</strong> sem juros no cartão, Pix ou Boleto`
             }
           </div>
         </div>
@@ -8903,6 +8903,15 @@ function renderPdfDocument(m) {
           </div>
         </div>
 
+        <!-- DISCLAIMER SIMPLES DE PAGAMENTO (PIX, BOLETO, CARTÃO EM ATÉ 3X · COMPRA SEGURA STONE) -->
+        <div class="mt-2.5 px-1 flex flex-wrap items-center justify-between gap-2 text-xs text-ds-textSecondary pdf-avoid-break">
+          <div class="inline-flex items-center gap-1.5">
+            <i class="uil uil-padlock text-xs sm:text-sm text-[#00A868] shrink-0"></i>
+            <span>Você pode pagar por <strong class="font-semibold text-ds-textMain">Pix, boleto ou cartão</strong> (valor em até <strong class="font-semibold text-ds-textMain">3x</strong>) · Compra segura com a <strong class="font-display font-extrabold text-[#00A868]">stone</strong></span>
+          </div>
+          <span class="text-ds-textMuted">Os planos de mídia podem sofrer alteração de valores e/ou disponibilidade de pontos sem aviso prévio.</span>
+        </div>
+
         <!-- ESTIMATIVA DE ENTREGA POR CANAL (SEM CAIXA EXTERNA REDUNDANTE — HIERARQUIA PONTOOH) -->
         <section class="mt-5 text-xs pdf-metrics-container ${hasTwoMetricsRows ? '' : 'pdf-avoid-break'}">
           <div class="pdf-avoid-break">
@@ -8992,11 +9001,15 @@ function renderPdfDocument(m) {
           </div>
 
           <!-- RODAPÉ EXECUTIVO DE VALIDADE E GOVERNANÇA (INTEGRADO NA MESMA PÁGINA FINAL) -->
-          <footer class="mt-3 pt-2.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <div>
-              <strong>Aqui ads</strong> · Proposta comercial sujeita à disponibilidade de inventário no momento da confirmação do pagamento.
+          <footer class="mt-3 pt-2.5 border-t border-slate-200 flex flex-col gap-1.5 text-xs text-slate-500">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-slate-600">
+              <span class="inline-flex items-center gap-1.5">
+                <i class="uil uil-padlock text-xs text-[#00A868] shrink-0"></i>
+                <span>Você pode pagar por <strong class="font-semibold text-slate-800">Pix, boleto ou cartão</strong> (valor em até <strong class="font-semibold text-slate-800">3x</strong>) · Compra segura com a <strong class="font-display font-extrabold text-[#00A868]">stone</strong></span>
+              </span>
+              <span><strong>Aqui ads</strong> · Proposta comercial sujeita à disponibilidade de inventário no momento da confirmação do pagamento.</span>
             </div>
-            <div>
+            <div class="text-slate-500">
               Documento gerado eletronicamente · Proposta ${proposalDisplayId} · ${escapeHtml(`Criado por ${state.creatorName || 'Natalia Ferreira'} (${state.creatorEmail || 'natalia.ferreira@aqui.globo'})`)}
             </div>
           </footer>
@@ -10987,6 +11000,7 @@ function exportFullCsv() {
   pushCoverKv(billingDocTypeLabel, billingCnpj);
   pushCoverKv('Período de veiculação', `${m.startDate} a ${m.endDate} (${m.durationDays} dias corridos)`);
   pushCoverKv('Canais contemplados', activeChannelsList, { italicValue: true });
+  pushCoverKv('Pagamento e segurança', 'Você pode pagar por Pix, boleto ou cartão (valor em até 3x) · Compra segura com a Stone.');
   pushCoverKv('Link direto da proposta online', onlineProposalUrl, { hyperlink: onlineProposalUrl });
 
   const cTotIdx = pushCoverRow(['Investimento total líquido', '', '', Number(f.trueProposalTotal.toFixed(2))], {
@@ -11110,7 +11124,7 @@ function exportFullCsv() {
   // Bloco 3: Observações Comerciais
   const secObsIdx = pushResumoRow(['OBSERVAÇÕES E CONDIÇÕES COMERCIAIS'], { type: 'orange_section', maxCol: 2 });
   resumoMerges.push({ s: { r: secObsIdx, c: 0 }, e: { r: secObsIdx, c: 1 } });
-  pushResumoRow(['Condições de pagamento (Online)', 'Cartão de Crédito em até 6x sem juros, Pix ou Boleto Bancário para OOH, Portais e Revistas.'], { type: 'kv_row', maxCol: 2, italicValue: true });
+  pushResumoRow(['Condições de pagamento (Online)', 'Você pode pagar por Pix, boleto ou cartão (valor em até 3x) · Compra segura com a Stone.'], { type: 'kv_row', maxCol: 2, italicValue: true });
   if (hasRadio) {
     pushResumoRow(['Faturamento Rádio', 'Faturado separadamente via boleto bancário mediante confirmação de grade junto à emissora.'], { type: 'kv_row', maxCol: 2, italicValue: true });
   }
