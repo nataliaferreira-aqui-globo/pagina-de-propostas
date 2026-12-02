@@ -9003,15 +9003,11 @@ function renderPdfDocument(m) {
           </div>
 
           <!-- RODAPÉ EXECUTIVO DE VALIDADE E GOVERNANÇA (INTEGRADO NA MESMA PÁGINA FINAL) -->
-          <footer class="mt-3 pt-2.5 border-t border-slate-200 flex flex-col gap-1.5 text-xs text-slate-500">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-slate-600">
-              <span class="inline-flex items-center gap-1.5">
-                <i class="uil uil-padlock text-xs text-[#00A868] shrink-0"></i>
-                <span>Você pode pagar por <strong class="font-semibold text-slate-800">Pix, boleto ou cartão</strong> (valor em até <strong class="font-semibold text-slate-800">3x</strong>) · Compra segura com a <strong class="font-display font-extrabold text-[#00A868]">stone</strong></span>
-              </span>
-              <span><strong>Aqui ads</strong> · Proposta comercial sujeita à disponibilidade de inventário no momento da confirmação do pagamento.</span>
+          <footer class="mt-3 pt-2.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <div>
+              <strong>Aqui ads</strong> · Proposta comercial sujeita à disponibilidade de inventário no momento da confirmação do pagamento.
             </div>
-            <div class="text-slate-500">
+            <div>
               Documento gerado eletronicamente · Proposta ${proposalDisplayId} · ${escapeHtml(`Criado por ${state.creatorName || 'Natalia Ferreira'} (${state.creatorEmail || 'natalia.ferreira@aqui.globo'})`)}
             </div>
           </footer>
