@@ -8785,6 +8785,9 @@ function renderPdfDocument(m) {
               <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white mt-1 leading-tight">
                 Proposta Comercial
               </h1>
+              <p class="text-xs text-white/95 font-normal mt-1 leading-snug">
+                Os planos de mídia podem sofrer alteração de valores e/ou disponibilidade de pontos sem aviso prévio.
+              </p>
             </div>
           </div>
         </div>
@@ -8909,7 +8912,6 @@ function renderPdfDocument(m) {
             <i class="uil uil-padlock text-xs sm:text-sm text-[#00A868] shrink-0"></i>
             <span>Você pode pagar por <strong class="font-semibold text-ds-textMain">Pix, boleto ou cartão</strong> (valor em até <strong class="font-semibold text-ds-textMain">3x</strong>) · Compra segura com a <strong class="font-display font-extrabold text-[#00A868]">stone</strong></span>
           </div>
-          <span class="text-ds-textMuted">Os planos de mídia podem sofrer alteração de valores e/ou disponibilidade de pontos sem aviso prévio.</span>
         </div>
 
         <!-- ESTIMATIVA DE ENTREGA POR CANAL (SEM CAIXA EXTERNA REDUNDANTE — HIERARQUIA PONTOOH) -->
@@ -10975,6 +10977,8 @@ function exportFullCsv() {
   // Bloco Resumo Executivo padronizado na mesma largura do Banner (colunas A:D)
   const cSecIdx = pushCoverRow(['RESUMO EXECUTIVO DA PROPOSTA COMERCIAL', '', '', ''], { type: 'orange_section', maxCol: coverColsCount });
   coverMerges.push({ s: { r: cSecIdx, c: 0 }, e: { r: cSecIdx, c: coverColsCount - 1 } });
+  const cSubIdx = pushCoverRow(['Os planos de mídia podem sofrer alteração de valores e/ou disponibilidade de pontos sem aviso prévio.', '', '', ''], { type: 'orange_subtitle', maxCol: coverColsCount });
+  coverMerges.push({ s: { r: cSubIdx, c: 0 }, e: { r: cSubIdx, c: coverColsCount - 1 } });
 
   const cHdrIdx = pushCoverRow(['Campo', 'Detalhamento da Proposta', '', ''], { type: 'table_header', maxCol: coverColsCount });
   coverMerges.push({ s: { r: cHdrIdx, c: 1 }, e: { r: cHdrIdx, c: coverColsCount - 1 } });
@@ -11128,7 +11132,7 @@ function exportFullCsv() {
   if (hasRadio) {
     pushResumoRow(['Faturamento Rádio', 'Faturado separadamente via boleto bancário mediante confirmação de grade junto à emissora.'], { type: 'kv_row', maxCol: 2, italicValue: true });
   }
-  pushResumoRow(['Disponibilidade de inventário', 'Sujeita a confirmação no momento do fechamento do pedido na plataforma Aqui Ads.'], { type: 'kv_row', maxCol: 2, italicValue: true });
+  pushResumoRow(['Disponibilidade de inventário', 'Os planos de mídia podem sofrer alteração de valores e/ou disponibilidade de pontos sem aviso prévio.'], { type: 'kv_row', maxCol: 2, italicValue: true });
 
   sheetsData.push({
     name: 'RESUMO PROPOSTA',
